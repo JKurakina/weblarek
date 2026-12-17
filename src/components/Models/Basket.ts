@@ -8,6 +8,10 @@ export class Basket {
     }
 
     addItem(item: IProduct): void {
+        if (this.hasItem(item.id)) {
+            return;
+        }
+
         this.items.push(item);
     }
 

@@ -36,7 +36,7 @@ console.log('Сумма пустой корзины:', basketModel.getTotal());
 basketModel.addItem(productWithPrice);
 basketModel.addItem(anotherProduct);
 basketModel.addItem(productWithPrice);
-console.log('Товары после добавления (один товар добавила два раза):', basketModel.getItems());
+console.log('Товары после повторного добавления того же товара:', basketModel.getItems());
 console.log('Количество товаров:', basketModel.getCount());
 console.log('Сумма корзины:', basketModel.getTotal());
 console.log('Товар уже в корзине:', basketModel.hasItem(productWithPrice.id));
