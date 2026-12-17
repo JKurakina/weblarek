@@ -1,0 +1,3 @@
+// корзина
+export class Basket {
+}
