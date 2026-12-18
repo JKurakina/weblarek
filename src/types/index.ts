@@ -24,3 +24,19 @@ export interface IBuyer {
 }
 
 export type TValidationErrors = Partial<Record<keyof IBuyer, string>>;
+
+export type TOrder = Omit<IBuyer, 'payment'> & {
+    payment: TPayment;
+    total: number;
+    items: string[];
+};
+
+export type TProductsResponse = {
+    total: number;
+    items: IProduct[];
+};
+
+export type TOrderResponse = {
+    id: string;
+    total: number;
+};

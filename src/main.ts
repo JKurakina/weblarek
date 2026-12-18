@@ -1,6 +1,9 @@
 import './scss/styles.scss';
 
+import { Api } from './components/base/Api';
+import { WebLarekApi } from './components/WebLarekApi';
 import { apiProducts } from './utils/data';
+import { API_URL } from './utils/constants';
 import { Products } from './components/Models/Products';
 import { Basket } from './components/Models/Basket';
 import { Buyer } from './components/Models/Buyer';
@@ -75,3 +78,12 @@ console.log('Ошибки, когда все поля заполнены:', buye
 buyerModel.clear();
 console.log('Данные покупателя после очистки:', buyerModel.getData());
 console.log('Ошибки после очистки:', buyerModel.validate());
+
+console.log('--- Запрос каталога с сервера ---');
+
+const api = new WebLarekApi(new Api(API_URL));
+
+api.getProducts().then((data) => {
+    productsModel.setItems(data.items);
+    console.log('Каталог, сохранённый из ответа сервера:', productsModel.getItems());
+});
