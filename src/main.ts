@@ -83,7 +83,11 @@ console.log('--- Запрос каталога с сервера ---');
 
 const api = new WebLarekApi(new Api(API_URL));
 
-api.getProducts().then((data) => {
-    productsModel.setItems(data.items);
-    console.log('Каталог, сохранённый из ответа сервера:', productsModel.getItems());
-});
+api.getProducts()
+    .then((data) => {
+        productsModel.setItems(data.items);
+        console.log('Каталог, сохранённый из ответа сервера:', productsModel.getItems());
+    })
+    .catch((error) => {
+        console.error('Не удалось загрузить каталог с сервера:', error);
+    });
