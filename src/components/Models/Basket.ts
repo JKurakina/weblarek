@@ -8,7 +8,7 @@ export class Basket {
     }
 
     addItem(item: IProduct): void {
-        if (this.hasItem(item.id)) {
+        if (item.price === null || this.hasItem(item.id)) {
             return;
         }
 

@@ -31,6 +31,7 @@ console.log('--- Корзина ---');
 
 const productWithPrice = apiProducts.items[0];
 const anotherProduct = apiProducts.items[1];
+const productWithoutPrice = apiProducts.items.find((item) => item.price === null);
 
 console.log('Корзина сразу после создания:', basketModel.getItems());
 console.log('Количество в пустой корзине:', basketModel.getCount());
@@ -43,6 +44,12 @@ console.log('Товары после повторного добавления �
 console.log('Количество товаров:', basketModel.getCount());
 console.log('Сумма корзины:', basketModel.getTotal());
 console.log('Товар уже в корзине:', basketModel.hasItem(productWithPrice.id));
+
+if (productWithoutPrice) {
+    basketModel.addItem(productWithoutPrice);
+    console.log('Корзина после попытки добавить товар без цены:', basketModel.getItems());
+    console.log('Сумма после попытки добавить товар без цены:', basketModel.getTotal());
+}
 
 basketModel.removeItem(anotherProduct);
 console.log('Товары после удаления одного:', basketModel.getItems());
