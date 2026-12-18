@@ -8,6 +8,6 @@ export class WebLarekApi {
     }
 
     createOrder(order: TOrder): Promise<TOrderResponse> {
-        return this.api.post<TOrderResponse>('/order/', order);
+        return this.api.post<TOrderResponse>('/order', order);
     }
 }
