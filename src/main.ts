@@ -61,6 +61,10 @@ console.log('После сохранения только адреса:', buyerM
 buyerModel.setData({ payment: 'card' });
 console.log('После сохранения способа оплаты:', buyerModel.getData());
 
+buyerModel.setData({ email: '   ', phone: '   ' });
+console.log('После полей из пробелов:', buyerModel.getData());
+console.log('Ошибки при полях из пробелов:', buyerModel.validate());
+
 buyerModel.setData({
     email: 'test@test.ru',
     phone: '+71234567890',

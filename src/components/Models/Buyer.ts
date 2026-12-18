@@ -28,19 +28,19 @@ export class Buyer {
     validate(): TValidationErrors {
         const errors: TValidationErrors = {};
 
-        if (!this.data.payment) {
+        if (!this.data.payment.trim()) {
             errors.payment = 'Не выбран вид оплаты';
         }
 
-        if (!this.data.email) {
+        if (!this.data.email.trim()) {
             errors.email = 'Укажите емэйл';
         }
 
-        if (!this.data.phone) {
+        if (!this.data.phone.trim()) {
             errors.phone = 'Укажите телефон';
         }
 
-        if (!this.data.address) {
+        if (!this.data.address.trim()) {
             errors.address = 'Укажите адрес';
         }
 
