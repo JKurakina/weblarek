@@ -1,10 +1,10 @@
 import { IProduct } from '../../types';
 
 export class Basket {
-    items: IProduct[] = [];
+    private items: IProduct[] = [];
 
     getItems(): IProduct[] {
-        return this.items;
+        return [...this.items];
     }
 
     addItem(item: IProduct): void {
@@ -35,3 +35,4 @@ export class Basket {
         return this.items.some((item) => item.id === id);
     }
 }
+

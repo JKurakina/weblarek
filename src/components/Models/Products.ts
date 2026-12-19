@@ -1,15 +1,15 @@
 import { IProduct } from '../../types';
 
 export class Products {
-    items: IProduct[] = [];
-    selected: IProduct | null = null; // выбранный товар для попапа
+    private items: IProduct[] = [];
+    private selected: IProduct | null = null; // выбранный товар для попапа
 
     setItems(items: IProduct[]): void {
-        this.items = items;
+        this.items = [...items];
     }
 
     getItems(): IProduct[] {
-        return this.items;
+        return [...this.items];
     }
 
     getItem(id: string): IProduct | undefined {

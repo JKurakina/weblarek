@@ -1,7 +1,7 @@
 import { IBuyer, TValidationErrors } from '../../types';
 
 export class Buyer {
-    data: IBuyer = {
+    private data: IBuyer = {
         payment: '',
         email: '',
         phone: '',
@@ -13,7 +13,7 @@ export class Buyer {
     }
 
     getData(): IBuyer {
-        return this.data;
+        return { ...this.data };
     }
 
     clear(): void {
