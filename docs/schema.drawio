@@ -8,8 +8,11 @@
         <mxCell id="t" value="Как работают данные" style="text;html=1;fontSize=18;fontStyle=1;align=left;" vertex="1" parent="1">
           <mxGeometry x="230" y="16" width="260" height="30" as="geometry"/>
         </mxCell>
-        <mxCell id="server" value="сервер" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
-          <mxGeometry x="280" y="60" width="200" height="60" as="geometry"/>
+        <mxCell id="server" value="сервер&lt;br&gt;GET /product/&lt;br&gt;POST /order" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#dae8fc;strokeColor=#6c8ebf;" vertex="1" parent="1">
+          <mxGeometry x="260" y="60" width="240" height="78" as="geometry"/>
+        </mxCell>
+        <mxCell id="shop" value="WebLarekApi" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#d5e8d4;strokeColor=#82b366;" vertex="1" parent="1">
+          <mxGeometry x="285" y="190" width="190" height="50" as="geometry"/>
         </mxCell>
         <mxCell id="main" value="main.ts&lt;br&gt;создаёт модели" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#fff2cc;strokeColor=#d6b656;" vertex="1" parent="1">
           <mxGeometry x="30" y="175" width="140" height="70" as="geometry"/>
@@ -23,10 +26,22 @@
         <mxCell id="u" value="Buyer&lt;br&gt;покупатель" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f8cecc;strokeColor=#b85450;" vertex="1" parent="1">
           <mxGeometry x="530" y="315" width="155" height="80" as="geometry"/>
         </mxCell>
-        <mxCell id="e0" style="endArrow=classic;html=1;" edge="1" parent="1" source="server" target="main">
+        <mxCell id="baseapi" value="Api" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#e1d5e7;strokeColor=#9673a6;" vertex="1" parent="1">
+          <mxGeometry x="540" y="188" width="90" height="46" as="geometry"/>
+        </mxCell>
+        <mxCell id="e1" value="товары" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="server" target="shop">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
-        <mxCell id="e4" style="endArrow=classic;html=1;" edge="1" parent="1" source="main" target="p">
+        <mxCell id="e2" value="кладёт в каталог" style="endArrow=classic;html=1;exitX=0.25;exitY=1;entryX=0.5;entryY=0;" edge="1" parent="1" source="shop" target="p">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e3" value="запрашивает" style="endArrow=classic;html=1;exitX=1;exitY=0.5;entryX=0;entryY=0.5;" edge="1" parent="1" source="main" target="shop">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e7" value="использует" style="endArrow=classic;html=1;dashed=1;" edge="1" parent="1" source="shop" target="baseapi">
+          <mxGeometry relative="1" as="geometry"/>
+        </mxCell>
+        <mxCell id="e4" style="endArrow=classic;html=1;exitX=0.5;exitY=1;entryX=0.2;entryY=0;" edge="1" parent="1" source="main" target="p">
           <mxGeometry relative="1" as="geometry"/>
         </mxCell>
         <mxCell id="e5" style="endArrow=classic;html=1;" edge="1" parent="1" source="main" target="b">
